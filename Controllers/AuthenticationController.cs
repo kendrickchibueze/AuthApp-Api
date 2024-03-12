@@ -1,7 +1,9 @@
 ﻿using AuthApp_Api.Models;
 using AuthApp_Api.Services;
 using AuthApp_Api.Services.Interface;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Swashbuckle.AspNetCore.Annotations;
 
 namespace AuthApp_Api.Controllers
 {
@@ -18,7 +20,12 @@ namespace AuthApp_Api.Controllers
             _configuration = configuration;
         }
 
-        [HttpPost("resetpassword")]
+        [AllowAnonymous]
+        [HttpPost("reset-password")]
+        [SwaggerOperation(Summary = "Resets Password")]
+        [SwaggerResponse(StatusCodes.Status200OK, Description = "Reset Password Sucessful", Type = typeof(Msg))]
+        [SwaggerResponse(StatusCodes.Status400BadRequest, Description = "Unable to reset password", Type = typeof(ErrorMsg))]
+        [SwaggerResponse(StatusCodes.Status500InternalServerError, Description = "Invalid Properties", Type = typeof(ErrorMsg))]
         public async Task<IActionResult> ResetPasswordAsync([FromForm] ResetPasswordViewModel model)
         {
             if (ModelState.IsValid)
@@ -30,14 +37,16 @@ namespace AuthApp_Api.Controllers
                 }
                 return BadRequest(result);
             }
-
             return BadRequest(ErrorMsg.InvalidProperties);
         }
 
         [HttpPost("forgetpassword")]
+        [SwaggerOperation(Summary = "Forget Password")]
+        [SwaggerResponse(StatusCodes.Status200OK, Description = " Password changed Sucessful", Type = typeof(Msg))]
+        [SwaggerResponse(StatusCodes.Status400BadRequest, Description = "Unable to reset password", Type = typeof(ErrorMsg))]
+        [SwaggerResponse(StatusCodes.Status500InternalServerError, Description = "Invalid Properties", Type = typeof(ErrorMsg))]
         public async Task<IActionResult> ForgetPasswordAsync(string email)
         {
-
             if(string.IsNullOrEmpty(email))
             {
                 return NotFound();    
@@ -50,7 +59,11 @@ namespace AuthApp_Api.Controllers
             return BadRequest(result);
         }
 
-        [HttpGet("confirmemail")]
+        [HttpGet("confirm-email")]
+        [SwaggerOperation(Summary = "Confirm Email")]
+        [SwaggerResponse(StatusCodes.Status200OK, Description = "Email Confirm successfully", Type = typeof(Msg))]
+        [SwaggerResponse(StatusCodes.Status400BadRequest, Description = "Unable to confirm email", Type = typeof(ErrorMsg))]
+        [SwaggerResponse(StatusCodes.Status500InternalServerError, Description = "Invalid Properties", Type = typeof(ErrorMsg))]
         public async Task<IActionResult> ConfirmEmailAsync(string userId, string token)
         {
             if(string.IsNullOrWhiteSpace(userId) || string.IsNullOrWhiteSpace(token))
@@ -61,16 +74,17 @@ namespace AuthApp_Api.Controllers
             if (result.IsSuccess)
             {
                 return Redirect($"{_configuration["appURL"]}/confirmemail.html");
-
             }
-
             return BadRequest(result);
         }
 
-        [HttpPost("Register")]
+        [HttpPost("Register")]    
+        [SwaggerOperation(Summary = "Register")]
+        [SwaggerResponse(StatusCodes.Status200OK, Description = "Registeration Successful", Type = typeof(Msg))]
+        [SwaggerResponse(StatusCodes.Status400BadRequest, Description = "Unable to register user", Type = typeof(ErrorMsg))]
+        [SwaggerResponse(StatusCodes.Status500InternalServerError, Description = "Invalid Properties", Type = typeof(ErrorMsg))]
         public async Task<IActionResult> RegisterAsync([FromBody] RegisterViewModel model)
         {
-
             if (ModelState.IsValid)
             {
                 var result = await _userService.RegisterUserAsync(model);
@@ -83,8 +97,11 @@ namespace AuthApp_Api.Controllers
             return BadRequest(ErrorMsg.InvalidProperties);
         }
 
-
         [HttpPost("Login")]
+        [SwaggerOperation(Summary = "Login")]
+        [SwaggerResponse(StatusCodes.Status200OK, Description = "Login Successful", Type = typeof(Msg))]
+        [SwaggerResponse(StatusCodes.Status400BadRequest, Description = "Unable to login user", Type = typeof(ErrorMsg))]
+        [SwaggerResponse(StatusCodes.Status500InternalServerError, Description = "Invalid Properties", Type = typeof(ErrorMsg))]
         public  async Task<IActionResult> LoginAsync([FromBody] LoginViewModel model)
         {
             try

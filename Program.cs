@@ -63,21 +63,22 @@ namespace AuthApp_Api
             builder.Services.AddRazorPages();
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen(sw =>
+            {
 
-            sw.SwaggerDoc("v1",
-            new OpenApiInfo { Title = "dotnet6JWTAuthentication", Version = "1.0" }));
-
+                sw.EnableAnnotations();
+                sw.SwaggerDoc("v1", new OpenApiInfo { Title = "AuthAPI", Version = "1.0" });
+            });
             builder.Services.AddSwaggerGen(s =>
-                    s.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
-                    {
-                        In = ParameterLocation.Header,
-                        Description = "Insert JWT Token",
-                        Name = "Authorization",
-                        Type = SecuritySchemeType.Http,
-                        BearerFormat = "JWT",
-                        Scheme = "bearer"
+                   s.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+                   {
+                       In = ParameterLocation.Header,
+                       Description = "Insert JWT Token",
+                       Name = "Authorization",
+                       Type = SecuritySchemeType.Http,
+                       BearerFormat = "JWT",
+                       Scheme = "bearer"
 
-                    }));
+                   }));
             builder.Services.AddSwaggerGen(w =>
                 w.AddSecurityRequirement(
                     new OpenApiSecurityRequirement
