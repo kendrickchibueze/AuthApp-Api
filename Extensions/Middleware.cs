@@ -3,13 +3,9 @@ using AuthApp_Api.Services;
 using AuthApp_Api.Services.Interface;
 using Microsoft.AspNetCore.Mvc.Routing;
 
-using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Identity;
-using Microsoft.Extensions.Configuration;
-
 namespace AuthApp_Api.Extensions
 {
-    public static  class Middleware
+    public static class Middleware
     {
         public static IServiceCollection AddEmailService(this IServiceCollection services, IConfiguration configuration)
         {
@@ -31,4 +27,4 @@ namespace AuthApp_Api.Extensions
     }
 
 }
- 
+

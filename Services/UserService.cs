@@ -29,7 +29,7 @@ namespace AuthApp_Api.Services
         {
             try
             {
-               var user = await _userManager.FindByIdAsync( userId );
+                var user = await _userManager.FindByIdAsync(userId);
                 if (user == null)
                 {
                     return new UserManagerResponse
@@ -49,7 +49,7 @@ namespace AuthApp_Api.Services
                         Message = Msg.EmailConfirm,
                         IsSuccess = true,
                     };
-                 
+
                 }
                 return new UserManagerResponse
                 {
@@ -71,7 +71,7 @@ namespace AuthApp_Api.Services
 
                 var user = await _userManager.FindByEmailAsync(email);
 
-                if(user == null)
+                if (user == null)
                 {
                     return new UserManagerResponse
                     {
@@ -82,7 +82,7 @@ namespace AuthApp_Api.Services
 
                 var token = await _userManager.GeneratePasswordResetTokenAsync(user);
                 var eToken = Encoding.UTF8.GetBytes(token);
-                var vToken = WebEncoders.Base64UrlEncode(eToken);   
+                var vToken = WebEncoders.Base64UrlEncode(eToken);
 
 
                 string url = $"{_configuration["appURL"]}ResetPassword?email={email}&token={vToken}";
@@ -103,21 +103,21 @@ namespace AuthApp_Api.Services
             }
         }
 
-        public  async Task<UserManagerResponse> LoginUserAsync(LoginViewModel model)
+        public async Task<UserManagerResponse> LoginUserAsync(LoginViewModel model)
         {
             try
             {
-                var user =  await _userManager.FindByEmailAsync(model.Email);
-                if(user == null)
+                var user = await _userManager.FindByEmailAsync(model.Email);
+                if (user == null)
                 {
                     return new UserManagerResponse
                     {
                         Message = ErrorMsg.NoUserEmail,
                         IsSuccess = false,
                     };
-                } 
-                
-                var result = await  _userManager.CheckPasswordAsync(user, model.Password);
+                }
+
+                var result = await _userManager.CheckPasswordAsync(user, model.Password);
                 if (!result)
                 {
                     return new UserManagerResponse
@@ -126,9 +126,9 @@ namespace AuthApp_Api.Services
                         IsSuccess = false,
                     };
                 }
-                var claims = new[] 
-                { 
-                    new Claim("Email", model.Email),   
+                var claims = new[]
+                {
+                    new Claim("Email", model.Email),
                     new Claim(ClaimTypes.NameIdentifier, user.Id),
                 };
                 _jwtsecurity.SecureToken(claims, out JwtSecurityToken token, out string tokenAstring);
@@ -141,15 +141,15 @@ namespace AuthApp_Api.Services
             }
             catch (Exception)
             {
-                throw;  
+                throw;
             }
         }
 
-        public  async Task<UserManagerResponse> RegisterUserAsync(RegisterViewModel model)
+        public async Task<UserManagerResponse> RegisterUserAsync(RegisterViewModel model)
         {
             try
             {
-                if(model == null)
+                if (model == null)
                 {
                     throw new NullReferenceException(ErrorMsg.NullModel);
                 }
@@ -163,13 +163,13 @@ namespace AuthApp_Api.Services
                     };
                 }
 
-                    var user = new User
-                    { 
-                      Email = model.Email,
-                      UserName = model.Email
-                    };
+                var user = new User
+                {
+                    Email = model.Email,
+                    UserName = model.Email
+                };
 
-                    var result  = await _userManager.CreateAsync(user, model.Password);
+                var result = await _userManager.CreateAsync(user, model.Password);
                 if (result.Succeeded)
                 {
                     var confirmedEmailToken = await _userManager.GenerateEmailConfirmationTokenAsync(user);
@@ -190,7 +190,7 @@ namespace AuthApp_Api.Services
                 {
                     Message = ErrorMsg.UserNotCreated,
                     IsSuccess = false,
-                    Errors = result.Errors.Select(e=> e.Description)
+                    Errors = result.Errors.Select(e => e.Description)
                 };
 
             }
@@ -204,9 +204,9 @@ namespace AuthApp_Api.Services
             try
             {
 
-                var user = await  _userManager.FindByEmailAsync(model.Email);
+                var user = await _userManager.FindByEmailAsync(model.Email);
 
-                if(user == null)
+                if (user == null)
                 {
                     return new UserManagerResponse
                     {
@@ -215,7 +215,7 @@ namespace AuthApp_Api.Services
                     };
                 }
 
-                if(model.NewPassword != model.ConfirmPassword)
+                if (model.NewPassword != model.ConfirmPassword)
                 {
                     return new UserManagerResponse
                     {

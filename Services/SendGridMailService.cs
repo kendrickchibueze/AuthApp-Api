@@ -1,10 +1,9 @@
-﻿using AuthApp_Api.Services.Interface;
-using SendGrid;
+﻿using SendGrid;
 using SendGrid.Helpers.Mail;
 
 namespace AuthApp_Api.Services
 {
-    public class SendGridMailService 
+    public class SendGridMailService
     {
         public IConfiguration Configuration { get; set; }
         public SendGridMailService(IConfiguration configuration)
@@ -29,5 +28,5 @@ namespace AuthApp_Api.Services
                 throw;
             }
         }
-    }  
+    }
 }
