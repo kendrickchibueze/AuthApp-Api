@@ -96,9 +96,6 @@ namespace AuthApp_Api.Services
                     Message = Msg.ResetPasswordSuccess,
                     IsSuccess = true,
                 };
-
-
-
             }
             catch (Exception)
             {
@@ -129,17 +126,11 @@ namespace AuthApp_Api.Services
                         IsSuccess = false,
                     };
                 }
-
-
-                //generate tokens
                 var claims = new[] 
                 { 
                     new Claim("Email", model.Email),   
                     new Claim(ClaimTypes.NameIdentifier, user.Id),
                 };
-
-                //security(we get the tokens)
-
                 _jwtsecurity.SecureToken(claims, out JwtSecurityToken token, out string tokenAstring);
                 return new UserManagerResponse
                 {
@@ -147,10 +138,6 @@ namespace AuthApp_Api.Services
                     IsSuccess = true,
                     ExpiredDate = token.ValidTo,
                 };
-
-
-
-
             }
             catch (Exception)
             {
@@ -171,38 +158,25 @@ namespace AuthApp_Api.Services
                 {
                     return new UserManagerResponse
                     {
-
                         Message = Msg.ConfirmPasswordNotMatch,
                         IsSuccess = false,
-
                     };
                 }
 
                     var user = new User
                     { 
-                    
                       Email = model.Email,
                       UserName = model.Email
-                    
-                    
                     };
 
                     var result  = await _userManager.CreateAsync(user, model.Password);
-
-                
-
                 if (result.Succeeded)
                 {
                     var confirmedEmailToken = await _userManager.GenerateEmailConfirmationTokenAsync(user);
                     var encodeEmailToken = Encoding.UTF8.GetBytes(confirmedEmailToken);
                     var validEmailToken = WebEncoders.Base64UrlEncode(encodeEmailToken);
 
-
-                    //this do later to have confirmation email
-
                     string url = $"{_configuration["appURL"]}api/authentication/confirmEmail?userid={user.Id}&token={validEmailToken}";
-
-
                     await _emailService.SendEmail(user.Email, Msg.ConfirmEmailMsg, $"<h1>{Msg.EmailMsgBody1}</h1>"
                         + $"<p>{Msg.EmailMsgBody2} <a href='{url}'>{Msg.EmailMsgBody3}</a></p>");
 
@@ -211,10 +185,7 @@ namespace AuthApp_Api.Services
                         Message = Msg.UserCreated,
                         IsSuccess = true,
                     };
-
                 }
-
-
                 return new UserManagerResponse
                 {
                     Message = ErrorMsg.UserNotCreated,
@@ -228,7 +199,6 @@ namespace AuthApp_Api.Services
                 throw;
             }
         }
-
         public async Task<UserManagerResponse> ResetPasswordAsync(ResetPasswordViewModel model)
         {
             try
@@ -271,7 +241,6 @@ namespace AuthApp_Api.Services
                     IsSuccess = false,
                     Errors = result.Errors.Select(e => e.Description),
                 };
-        
             }
             catch (Exception)
             {

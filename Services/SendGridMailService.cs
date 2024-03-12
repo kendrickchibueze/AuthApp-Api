@@ -6,7 +6,6 @@ namespace AuthApp_Api.Services
 {
     public class SendGridMailService 
     {
-
         public IConfiguration Configuration { get; set; }
         public SendGridMailService(IConfiguration configuration)
         {
@@ -17,7 +16,6 @@ namespace AuthApp_Api.Services
         {
             try
             {
-
                 var apiKey = Configuration["SendGridAPIKey"];
                 var client = new SendGridClient(apiKey);
                 var from = new EmailAddress(Configuration["SenderEmail"], Msg.EmailMsgBody1);
@@ -25,15 +23,11 @@ namespace AuthApp_Api.Services
                 var msg = MailHelper.CreateSingleEmail(from, to, subject, content, content);
 
                 var response = await client.SendEmailAsync(msg).ConfigureAwait(false);
-
-
             }
             catch (Exception)
             {
                 throw;
             }
         }
-    }
-
-   
+    }  
 }

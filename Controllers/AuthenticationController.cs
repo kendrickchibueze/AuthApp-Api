@@ -10,23 +10,14 @@ namespace AuthApp_Api.Controllers
     [ApiController]
     public class AuthenticationController : ControllerBase
     {
-
-
         private readonly IUserService _userService;
         private readonly IConfiguration _configuration;
-
-
-
         public AuthenticationController(IUserService userService, IConfiguration configuration)
         {
             _userService = userService;
             _configuration = configuration;
         }
 
-
-
-
-        //api/authentication/resetpassword
         [HttpPost("resetpassword")]
         public async Task<IActionResult> ResetPasswordAsync([FromForm] ResetPasswordViewModel model)
         {
@@ -43,8 +34,6 @@ namespace AuthApp_Api.Controllers
             return BadRequest(ErrorMsg.InvalidProperties);
         }
 
-
-        //api/authentication/forgotpassword
         [HttpPost("forgetpassword")]
         public async Task<IActionResult> ForgetPasswordAsync(string email)
         {
@@ -61,11 +50,6 @@ namespace AuthApp_Api.Controllers
             return BadRequest(result);
         }
 
-
-
-
-
-        //api/authentication/confirmemail?userid&token
         [HttpGet("confirmemail")]
         public async Task<IActionResult> ConfirmEmailAsync(string userId, string token)
         {
@@ -82,16 +66,6 @@ namespace AuthApp_Api.Controllers
 
             return BadRequest(result);
         }
-
-
-
-
-
-
-
-
-
-
 
         [HttpPost("Register")]
         public async Task<IActionResult> RegisterAsync([FromBody] RegisterViewModel model)
@@ -113,7 +87,6 @@ namespace AuthApp_Api.Controllers
         [HttpPost("Login")]
         public  async Task<IActionResult> LoginAsync([FromBody] LoginViewModel model)
         {
-
             try
             {
                 if (ModelState.IsValid)
@@ -135,17 +108,5 @@ namespace AuthApp_Api.Controllers
 
         }
 
-
-
-
-
-
-
-
-
-       /* public IActionResult Index()
-        {
-            return View();
-        }*/
     }
 }

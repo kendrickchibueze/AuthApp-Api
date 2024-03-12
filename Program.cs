@@ -5,7 +5,6 @@ using AuthApp_Api.Services.Interface;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using System.Text;
@@ -17,26 +16,17 @@ namespace AuthApp_Api
         public static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
-
-            // Add services to the container.
-
-
-
             builder.Services.AddDbContext<AuthenticationDbContext>(opts =>
             {
 
-
                 var defaultConn = builder.Configuration.GetSection("ConnectionString")["DefaultConn"];
-
                 opts.UseSqlServer(defaultConn);
 
             });
 
-
             builder.Services.Configure<IdentityOptions>(opts => opts.SignIn.RequireConfirmedEmail = true);
             builder.Services.ConfigureEmail(builder.Configuration);
             builder.Services.AddEmailService(builder.Configuration);
-
 
             builder.Services.AddIdentity<User, IdentityRole>(options =>
             {
@@ -67,44 +57,15 @@ namespace AuthApp_Api
                 };
 
             });
-
-
-
-
-
-
-             builder.Services.AddScoped<IUserService, UserService>();
-
-              builder.Services.AddScoped<ISecurityService, JWTSecurityService>();
-
-
-             builder.Services.AddSingleton<IMailService, SendGridMailService>();
-
-            //fake mailing
-            //builder.Services.AddScoped<IEmailService, EmailService>();
-
-
-
-
+            builder.Services.AddScoped<IUserService, UserService>();
+            builder.Services.AddScoped<ISecurityService, JWTSecurityService>();
             builder.Services.AddControllers();
             builder.Services.AddRazorPages();
-
-
-
-
-
-
-
-
-
-            // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen(sw =>
 
             sw.SwaggerDoc("v1",
             new OpenApiInfo { Title = "dotnet6JWTAuthentication", Version = "1.0" }));
-
-
 
             builder.Services.AddSwaggerGen(s =>
                     s.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
@@ -117,8 +78,6 @@ namespace AuthApp_Api
                         Scheme = "bearer"
 
                     }));
-
-
             builder.Services.AddSwaggerGen(w =>
                 w.AddSecurityRequirement(
                     new OpenApiSecurityRequirement
@@ -133,14 +92,9 @@ namespace AuthApp_Api
                                 }
                             } ,
                             new string[]{}
-
-                    
                         }
                     }
                  ));
-
-
-
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
@@ -149,18 +103,13 @@ namespace AuthApp_Api
                 app.UseSwagger();
                 app.UseSwaggerUI();
             }
-
             app.UseHttpsRedirection();
-
             app.UseStaticFiles();
             app.UseRouting();
             app.UseAuthentication();
-
             app.UseAuthorization();
-
             app.MapRazorPages();
             app.MapControllers();
-
             app.Run();
         }
     }

@@ -26,7 +26,6 @@ namespace AuthApp_Api.Services
             var emailMessage = CreateEmailMessage(message);
             Send(emailMessage);
         }
-
         private MimeMessage CreateEmailMessage(Message message)
         {
             var emailMessage = new MimeMessage();
@@ -37,7 +36,6 @@ namespace AuthApp_Api.Services
 
             return emailMessage;
         }
-
         private void Send(MimeMessage mailMessage)
         {
             using var client = new SmtpClient();
@@ -58,9 +56,7 @@ namespace AuthApp_Api.Services
                 client.Disconnect(true);
                 client.Dispose();
             }
-        }
-
-     
+        } 
     }
 
 }

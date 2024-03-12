@@ -9,15 +9,12 @@ namespace AuthApp_Api.Services
     public class JWTSecurityService:ISecurityService
 
     {
-
         public JWTSecurityService(IConfiguration configuration)
         {
 
             Configuration = configuration;
 
         }
-
-
         public IConfiguration Configuration { get; }
 
         public void SecureToken(Claim[] claims, out JwtSecurityToken token, out string tokenAstring)
@@ -34,23 +31,12 @@ namespace AuthApp_Api.Services
                   expires: DateTime.Now.AddHours(1),
                   signingCredentials: new SigningCredentials(key, SecurityAlgorithms.HmacSha256)
                   );
-
-
-                tokenAstring = new JwtSecurityTokenHandler().WriteToken(token);
-
-
-                 
-                    
-                
-
+                tokenAstring = new JwtSecurityTokenHandler().WriteToken(token);  
             }
             catch (Exception)
             {
                 throw;
             }
         }
-
-      
-
     }
 }
